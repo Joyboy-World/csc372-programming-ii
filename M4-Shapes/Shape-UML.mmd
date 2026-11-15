@@ -1,0 +1,43 @@
+classDiagram
+    direction TB
+    class Shape {
+        <<abstract>>
+        -String name
+        #Shape(String name)
+        +getName() String
+        +surface_area()* double
+        +volume()* double
+        #dimensions()* String
+        +toString() String
+        #requireNonNegative(double value, String label)$ double
+    }
+    class Sphere {
+        -double radius
+        +Sphere(double radius)
+        +surface_area() double
+        +volume() double
+        #dimensions() String
+    }
+    class Cylinder {
+        -double radius
+        -double height
+        +Cylinder(double radius, double height)
+        +surface_area() double
+        +volume() double
+        #dimensions() String
+    }
+    class Cone {
+        -double radius
+        -double height
+        +Cone(double radius, double height)
+        +surface_area() double
+        +volume() double
+        #dimensions() String
+    }
+    class ShapeArray {
+        +main(String[] args)$ void
+    }
+    Shape <|-- Sphere
+    Shape <|-- Cylinder
+    Shape <|-- Cone
+    ShapeArray ..> Shape : creates 3, stores in shapeArray
